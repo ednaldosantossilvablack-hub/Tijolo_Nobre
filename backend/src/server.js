@@ -18,7 +18,10 @@ const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173').split
 app.use(cors({
   origin(origin, callback) {
     const isKnownVercelDeployment = typeof origin === 'string'
-      && /^https:\/\/tijolonobre-frontend-[a-z0-9-]+-eddie-122c\.vercel\.app$/.test(origin);
+      && (
+        origin === 'https://tijolonobre.vercel.app'
+        || /^https:\/\/tijolonobre-frontend-[a-z0-9-]+-eddie-122c\.vercel\.app$/.test(origin)
+      );
     if (!origin || allowedOrigins.includes(origin) || isKnownVercelDeployment) {
       return callback(null, true);
     }
