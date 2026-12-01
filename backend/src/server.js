@@ -30,7 +30,7 @@ app.use(cors({
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization']
 }));
-app.use(express.json({ limit: '8mb' }));
+app.use(express.json({ limit: '12mb' }));
 app.get('/api/health', (_req, res) => res.json({ status: 'ok', app: 'Tijolo Nobre API' }));
 app.use('/api/auth', authRoutes);
 app.use('/api/products', productRoutes);
