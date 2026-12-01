@@ -4,7 +4,7 @@ Cardápio digital com painel administrativo para cadastrar e gerenciar produtos.
 
 ## Integrantes e tema
 
-- **Integrantes:** [Preencher com os nomes completos dos integrantes do grupo]
+- **Integrantes:** Edison, Ednaldo e Kaio
 - **Tema escolhido:** Cardápio digital e gerenciamento de produtos para o Tijolo Nobre — Bar & Experiências.
 
 > Antes da entrega, substitua o campo de integrantes pelos nomes reais do grupo.
