@@ -15,10 +15,18 @@ if (process.env.JWT_SECRET.length < 32) { console.error('JWT_SECRET deve ter pel
 
 const app = express();
 const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173').split(',').map(v => v.trim()).filter(Boolean);
-app.use(cors({ origin(origin, callback) {
-  if (!origin || allowedOrigins.includes(origin)) return callback(null, true);
-  return callback(new Error('Origem não autorizada pelo CORS.'));
-} }));
+app.use(cors({
+  origin(origin, callback) {
+    const isKnownVercelDeployment = typeof origin === 'string'
+      && /^https:\/\/tijolonobre-frontend-[a-z0-9-]+-eddie-122c\.vercel\.app$/.test(origin);
+    if (!origin || allowedOrigins.includes(origin) || isKnownVercelDeployment) {
+      return callback(null, true);
+    }
+    return callback(new Error('Origem não autorizada pelo CORS.'));
+  },
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization']
+}));
 app.use(express.json({ limit: '1mb' }));
 app.get('/api/health', (_req, res) => res.json({ status: 'ok', app: 'Tijolo Nobre API' }));
 app.use('/api/auth', authRoutes);
