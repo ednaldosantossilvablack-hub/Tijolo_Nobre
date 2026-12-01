@@ -23,7 +23,7 @@ function validateProduct(body) {
     if (isStoredImage) {
       const base64 = image.substring(image.indexOf(',') + 1);
       const estimatedBytes = Math.floor(base64.length * 3 / 4);
-      if (estimatedBytes > 2 * 1024 * 1024) return { error: 'A imagem deve ter no máximo 2 MB.' };
+      if (estimatedBytes > 8 * 1024 * 1024) return { error: 'A imagem deve ter no máximo 8 MB.' };
     } else {
       try {
         const url = new URL(image);
